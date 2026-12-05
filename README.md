@@ -26,6 +26,9 @@ code/
   addons/ecosystem_response.py flood-phase contrasts (phases from Dalmagro et al. 2019), driver
                                correlations, dry season 2015 vs 2016 and GPP; writes
                                results/tables/e*.csv and figures e1_*, e2_*
+  addons/flood_window_replication.py  flood offset at fixed absorbed shortwave for each flood
+                               season against the dry season of the same year; reads
+                               results/tables/e0_daily_ecosystem.csv, writes e5_*.csv
   tests/test_entropy.py        18 unit tests of the entropy functions
   tests/test_select.py         2 tests: data checksum and core sample count (25,662)
 results/tables/        the 23 derived tables (CSV) used for every number in the article
@@ -63,6 +66,7 @@ From the `code/` folder:
 python3 -I run_all.py
 python3 -I addons/rerun_2026_11_01.py
 python3 -E -P addons/ecosystem_response.py
+python3 -I addons/flood_window_replication.py ../results/tables/e0_daily_ecosystem.csv ../results/tables/e5_flood_window_replication.csv
 python3 -I -m pytest -q tests/
 ```
 
